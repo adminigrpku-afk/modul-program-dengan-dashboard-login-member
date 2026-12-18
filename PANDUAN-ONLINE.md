@@ -36,15 +36,14 @@ Kalau ditutup lalu dijalankan lagi, **link-nya berubah** dan harus dibagikan ula
 
 ## Cara B — Hosting permanen di Railway (disarankan untuk blast ke grup)
 
-### 1. Upload kode ke GitHub
-1. Buat akun di https://github.com (gratis).
-2. Klik **New repository** → nama: `survei-keluhan-igr` → pilih **Private** → **Create**.
-3. Klik **uploading an existing file** → seret semua isi folder `dashboard-keluhan-igr`
-   (server.js, package.json, folder public, folder data, dll) → **Commit changes**.
+### 1. Kode sudah ada di GitHub
+Repo: https://github.com/adminigrpku-afk/modul-program-dengan-dashboard-login-member (publik).
+Karena publik, **jangan** simpan PIN atau data member asli di repo — isi lewat Railway & dashboard.
 
 ### 2. Online-kan di Railway
 1. Buka https://railway.com → **Login with GitHub**.
-2. **New Project** → **Deploy from GitHub repo** → pilih `survei-keluhan-igr`.
+2. **New Project** → **Deploy from GitHub repo** → pilih `modul-program-dengan-dashboard-login-member`
+   (jika tidak muncul, klik **Configure GitHub App** dan izinkan Railway mengakses repo ini).
    Railway otomatis mendeteksi Node.js dan menjalankan `npm start`.
 3. Buka service → tab **Variables** → tambahkan:
    | Nama | Nilai |
@@ -54,7 +53,7 @@ Kalau ditutup lalu dijalankan lagi, **link-nya berubah** dan harus dibagikan ula
 4. **Supaya data tidak hilang** saat server restart: klik kanan service / menu **+ New → Volume**,
    hubungkan ke service tersebut dengan **Mount path `/data`**.
 5. Tab **Settings → Networking → Generate Domain** → muncul link seperti
-   `https://survei-keluhan-igr.up.railway.app`.
+   `https://modul-program-xxxx.up.railway.app`.
 6. Selesai. Link ini **tetap** dan bisa dibuka dari HP kapan saja.
 
 > Catatan: tampilan menu Railway bisa sedikit berbeda dari panduan ini, tapi istilahnya sama
