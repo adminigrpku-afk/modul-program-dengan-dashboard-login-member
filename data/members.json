@@ -1,0 +1,102 @@
+[
+  {
+    "kode": "IGR0001",
+    "nama": "Toko Berkah",
+    "aktif": true
+  },
+  {
+    "kode": "IGR0002",
+    "nama": "UD Sinar Jaya",
+    "aktif": true
+  },
+  {
+    "kode": "IGR0003",
+    "nama": "Warung Bu Ani",
+    "aktif": true
+  },
+  {
+    "kode": "IGR0004",
+    "nama": "Toko Sumber Rezeki",
+    "aktif": true
+  },
+  {
+    "kode": "IGR0005",
+    "nama": "Kedai Pak Udin",
+    "aktif": true
+  },
+  {
+    "kode": "IGR0006",
+    "nama": "Toko Makmur",
+    "aktif": true
+  },
+  {
+    "kode": "IGR0007",
+    "nama": "Minimarket Amanah",
+    "aktif": true
+  },
+  {
+    "kode": "IGR0008",
+    "nama": "Toko Cahaya",
+    "aktif": true
+  },
+  {
+    "kode": "IGR0009",
+    "nama": "UD Maju Bersama",
+    "aktif": true
+  },
+  {
+    "kode": "IGR0010",
+    "nama": "Warung Sederhana",
+    "aktif": true
+  },
+  {
+    "kode": "IGR0011",
+    "nama": "Toko Barokah",
+    "aktif": true
+  },
+  {
+    "kode": "IGR0012",
+    "nama": "Kios Melati",
+    "aktif": true
+  },
+  {
+    "kode": "IGR0013",
+    "nama": "Toko Harapan",
+    "aktif": true
+  },
+  {
+    "kode": "IGR0014",
+    "nama": "UD Sejahtera",
+    "aktif": true
+  },
+  {
+    "kode": "IGR0015",
+    "nama": "Warung Mak Ijah",
+    "aktif": true
+  },
+  {
+    "kode": "IGR0016",
+    "nama": "Toko Lancar",
+    "aktif": true
+  },
+  {
+    "kode": "IGR0017",
+    "nama": "Grosir Mandiri",
+    "aktif": true
+  },
+  {
+    "kode": "IGR0018",
+    "nama": "Toko Abadi",
+    "aktif": true
+  },
+  {
+    "kode": "IGR0019",
+    "nama": "Kedai Rindu",
+    "aktif": true
+  },
+  {
+    "kode": "IGR0020",
+    "nama": "Toko Sentosa",
+    "aktif": true
+  }
+]

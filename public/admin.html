@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Monitoring Keluhan & Kepuasan Pelanggan</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- ===== Login admin ===== -->
+  <main class="hero" id="viewLogin">
+    <form class="login-card" id="formAdmin" novalidate>
+      <div class="logo" aria-hidden="true"><span></span><span></span></div>
+      <h1>Dashboard Monitoring</h1>
+      <p class="sub">Keluhan &amp; Kepuasan Pelanggan — khusus Member Service / Manajemen.</p>
+      <label for="pin">PIN Admin</label>
+      <input id="pin" type="password" class="kode-input" required autofocus>
+      <button class="btn block" type="submit">Masuk Dashboard</button>
+      <div class="alert err" id="pesanLogin" role="alert"></div>
+      <a class="link-admin" href="/">← Kembali ke halaman kode member</a>
+    </form>
+  </main>
+
+  <!-- ===== Dashboard ===== -->
+  <div id="viewDash" class="hidden">
+    <header class="topbar">
+      <div class="logo" aria-hidden="true"><span></span><span></span></div>
+      <div class="brand">Dashboard Monitoring Keluhan &amp; Kepuasan Pelanggan<small>Member Service Indogrosir Pekanbaru</small></div>
+      <div class="spacer"></div>
+      <button class="btn ghost" id="btnCetak" type="button">Cetak</button>
+      <button class="btn ghost" id="btnLogout" type="button">Keluar</button>
+    </header>
+
+    <main class="wrap">
+      <div class="tabs">
+        <button class="active" data-tab="tabRingkasan">Ringkasan</button>
+        <button data-tab="tabData">Data Kuisioner</button>
+        <button data-tab="tabMember">Data Member</button>
+      </div>
+
+      <section class="card filter no-print">
+        <div><label for="fDari">Dari tanggal</label><input type="date" id="fDari"></div>
+        <div><label for="fSampai">Sampai tanggal</label><input type="date" id="fSampai"></div>
+        <div>
+          <label for="fPreset">Periode cepat</label>
+          <select id="fPreset">
+            <option value="">Semua data</option>
+            <option value="bulan">Bulan ini</option>
+            <option value="bulanlalu">Bulan lalu</option>
+            <option value="30">30 hari terakhir</option>
+            <option value="tahun">Tahun ini</option>
+          </select>
+        </div>
+        <button class="btn navy" id="btnTerapkan" type="button">Terapkan</button>
+        <a class="btn" id="btnExport" href="#">Export CSV</a>
+      </section>
+
+      <!-- Tab Ringkasan -->
+      <div id="tabRingkasan">
+        <div class="kpi">
+          <div class="card"><div class="lbl">Total Responden</div><div class="val" id="kResponden">0</div><div class="ket">member mengisi kuisioner</div></div>
+          <div class="card"><div class="lbl">Total Keluhan</div><div class="val" id="kKeluhan">0</div><div class="ket" id="kKeluhanKet">-</div></div>
+          <div class="card"><div class="lbl">Keluhan Terbanyak</div><div class="val" id="kTop" style="font-size:1.3rem">-</div><div class="ket" id="kTopKet">-</div></div>
+          <div class="card"><div class="lbl">Kepuasan Pelanggan</div><div class="val" id="kPuas">-</div><div class="ket" id="kPuasKet">-</div></div>
+        </div>
+
+        <div class="grid2">
+          <section class="card chart">
+            <h2>Diagram Pareto Keluhan</h2>
+            <div id="chartPareto"></div>
+            <div class="legend"><span><i style="background:#1565c0"></i>Jumlah keluhan</span><span><i style="background:#d32f2f"></i>% kumulatif</span><span><i style="background:#ffb800"></i>Batas 80%</span></div>
+          </section>
+          <section class="card">
+            <h2>Rekap per Kategori</h2>
+            <div class="tbl-scroll">
+              <table>
+                <thead><tr><th>Deskripsi</th><th class="num">Jumlah Keluhan</th><th class="num">%</th><th class="num">Kumulatif</th></tr></thead>
+                <tbody id="tblRekap"></tbody>
+                <tfoot><tr><td>Total</td><td class="num" id="tblTotal">0</td><td class="num">100%</td><td></td></tr></tfoot>
+              </table>
+            </div>
+            <p class="muted" id="infoRusak" style="margin-top:.75rem"></p>
+          </section>
+        </div>
+        <div class="grid-gap"></div>
+
+        <div class="grid2">
+          <section class="card chart">
+            <h2>Tren Keluhan per Bulan</h2>
+            <div id="chartTren"></div>
+            <div class="legend" id="legendTren"></div>
+          </section>
+          <section class="card chart">
+            <h2>Distribusi Kepuasan</h2>
+            <div id="chartPuas"></div>
+          </section>
+        </div>
+        <div class="grid-gap"></div>
+
+        <section class="card">
+          <h2>Barang Paling Sering Dikeluhkan</h2>
+          <div class="top-list" id="topItems"></div>
+        </section>
+      </div>
+
+      <!-- Tab Data Kuisioner -->
+      <div id="tabData" class="hidden">
+        <section class="card">
+          <h2>Data Kuisioner Masuk <span class="badge" id="jmlData">0</span></h2>
+          <div class="tbl-scroll">
+            <table>
+              <thead><tr><th>Waktu Isi</th><th>Kode</th><th>Nama</th><th>Terakhir Belanja</th><th>Keluhan</th><th class="num">Kepuasan</th><th>Saran</th></tr></thead>
+              <tbody id="tblData"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Tab Data Member -->
+      <div id="tabMember" class="hidden">
+        <section class="card">
+          <h2>Tambah / Impor Member</h2>
+          <p class="muted">Satu member per baris, format: <code>KODE,NAMA</code>. Kode yang sudah ada akan diperbarui. Bisa juga salin dari Excel (kolom kode &amp; nama).</p>
+          <textarea id="impor" placeholder="IGR0101,Toko Sumber Rezeki&#10;IGR0102,UD Maju Jaya"></textarea>
+          <button class="btn navy" id="btnImpor" type="button" style="margin-top:.75rem">Simpan Member</button>
+          <div class="alert" id="pesanMember"></div>
+        </section>
+        <section class="card">
+          <h2>Daftar Member <span class="badge" id="jmlMember">0</span></h2>
+          <input type="text" id="cariMember" placeholder="Cari kode / nama…" style="margin-bottom:.75rem">
+          <div class="tbl-scroll">
+            <table>
+              <thead><tr><th>Kode</th><th>Nama</th><th>Link Kuisioner</th><th></th></tr></thead>
+              <tbody id="tblMember"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

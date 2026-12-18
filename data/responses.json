@@ -1,0 +1,770 @@
+[
+  {
+    "id": "89373279-da29-48b4-bd33-a4a23d48a7ec",
+    "kode": "IGR0001",
+    "nama": "Toko Berkah",
+    "waktu_isi": "2026-12-01T09:00:00.000Z",
+    "terakhir_belanja": "2026-11-30",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": true,
+        "barang": "Minyak Goreng 2L"
+      },
+      "barang_kosong": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_rusak": {
+        "ada": false,
+        "barang": "",
+        "sumber": ""
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": true,
+        "barang": "Antrian kasir panjang"
+      }
+    },
+    "kepuasan": 5,
+    "saran": "Mohon stok barang kebutuhan pokok diperbanyak."
+  },
+  {
+    "id": "0a8db96b-3003-4555-936a-57d8bbf29eb1",
+    "kode": "IGR0002",
+    "nama": "UD Sinar Jaya",
+    "waktu_isi": "2026-11-08T10:13:00.000Z",
+    "terakhir_belanja": "2026-11-06",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": true,
+        "barang": "Mie Instan Goreng Dus"
+      },
+      "barang_rusak": {
+        "ada": false,
+        "barang": "",
+        "sumber": ""
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": false,
+        "barang": ""
+      }
+    },
+    "kepuasan": 4,
+    "saran": ""
+  },
+  {
+    "id": "b9e456c9-e130-4c9d-97fe-c8d977b4142b",
+    "kode": "IGR0003",
+    "nama": "Warung Bu Ani",
+    "waktu_isi": "2026-10-15T11:26:00.000Z",
+    "terakhir_belanja": "2026-10-12",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": true,
+        "barang": "Mie Instan Goreng Dus"
+      },
+      "barang_rusak": {
+        "ada": false,
+        "barang": "",
+        "sumber": ""
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": false,
+        "barang": ""
+      }
+    },
+    "kepuasan": 4,
+    "saran": ""
+  },
+  {
+    "id": "edf6be89-2745-45db-a0e9-4deb10342ab4",
+    "kode": "IGR0004",
+    "nama": "Toko Sumber Rezeki",
+    "waktu_isi": "2026-12-22T12:39:00.000Z",
+    "terakhir_belanja": "2026-12-18",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_rusak": {
+        "ada": true,
+        "barang": "Sabun Cair Refill (bocor)",
+        "sumber": "IGR"
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": false,
+        "barang": ""
+      }
+    },
+    "kepuasan": 3,
+    "saran": ""
+  },
+  {
+    "id": "815645a9-5d9f-4254-bd71-26582331efcb",
+    "kode": "IGR0005",
+    "nama": "Kedai Pak Udin",
+    "waktu_isi": "2026-11-02T13:52:00.000Z",
+    "terakhir_belanja": "2026-10-28",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_rusak": {
+        "ada": false,
+        "barang": "",
+        "sumber": ""
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": true,
+        "barang": "Susah ambil barang di rak atas"
+      }
+    },
+    "kepuasan": 5,
+    "saran": ""
+  },
+  {
+    "id": "5ae3d6f4-987f-4a8c-afc7-0c8034f72ef2",
+    "kode": "IGR0006",
+    "nama": "Toko Makmur",
+    "waktu_isi": "2026-10-09T14:05:00.000Z",
+    "terakhir_belanja": "2026-10-03",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": true,
+        "barang": "Gula Pasir 1kg"
+      },
+      "barang_kosong": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_rusak": {
+        "ada": false,
+        "barang": "",
+        "sumber": ""
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": true,
+        "barang": "Troli kurang"
+      }
+    },
+    "kepuasan": 2,
+    "saran": "Mohon stok barang kebutuhan pokok diperbanyak."
+  },
+  {
+    "id": "7732e8e4-e67d-43f2-9084-5f03caf3a77e",
+    "kode": "IGR0007",
+    "nama": "Minimarket Amanah",
+    "waktu_isi": "2026-12-16T15:18:00.000Z",
+    "terakhir_belanja": "2026-12-15",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": true,
+        "barang": "Susu Kental Manis"
+      },
+      "barang_rusak": {
+        "ada": false,
+        "barang": "",
+        "sumber": ""
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": false,
+        "barang": ""
+      }
+    },
+    "kepuasan": 4,
+    "saran": ""
+  },
+  {
+    "id": "c6c4257e-db23-4394-9b03-45ffb55e6d26",
+    "kode": "IGR0008",
+    "nama": "Toko Cahaya",
+    "waktu_isi": "2026-11-23T16:31:00.000Z",
+    "terakhir_belanja": "2026-11-21",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": true,
+        "barang": "Susu Kental Manis"
+      },
+      "barang_rusak": {
+        "ada": false,
+        "barang": "",
+        "sumber": ""
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": false,
+        "barang": ""
+      }
+    },
+    "kepuasan": 3,
+    "saran": ""
+  },
+  {
+    "id": "1868f011-73e0-4778-836c-7c3e9c4ae799",
+    "kode": "IGR0009",
+    "nama": "UD Maju Bersama",
+    "waktu_isi": "2026-10-03T17:44:00.000Z",
+    "terakhir_belanja": "2026-09-30",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_rusak": {
+        "ada": true,
+        "barang": "Mie Instan Dus (penyok)",
+        "sumber": "Klik"
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": false,
+        "barang": ""
+      }
+    },
+    "kepuasan": 4,
+    "saran": ""
+  },
+  {
+    "id": "e2f68151-dde8-4201-8bd3-614390123731",
+    "kode": "IGR0010",
+    "nama": "Warung Sederhana",
+    "waktu_isi": "2026-12-10T09:57:00.000Z",
+    "terakhir_belanja": "2026-12-06",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_rusak": {
+        "ada": false,
+        "barang": "",
+        "sumber": ""
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": true,
+        "barang": "Antrian kasir panjang"
+      }
+    },
+    "kepuasan": 5,
+    "saran": ""
+  },
+  {
+    "id": "3530967c-a26c-44d9-8f15-0e6df1fa82cd",
+    "kode": "IGR0011",
+    "nama": "Toko Barokah",
+    "waktu_isi": "2026-11-17T10:10:00.000Z",
+    "terakhir_belanja": "2026-11-12",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": true,
+        "barang": "Kopi Sachet Renceng"
+      },
+      "barang_kosong": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_rusak": {
+        "ada": false,
+        "barang": "",
+        "sumber": ""
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": false,
+        "barang": ""
+      }
+    },
+    "kepuasan": 1,
+    "saran": "Mohon stok barang kebutuhan pokok diperbanyak."
+  },
+  {
+    "id": "73955da8-62ee-4733-93d9-ed7ffb84c6c9",
+    "kode": "IGR0012",
+    "nama": "Kios Melati",
+    "waktu_isi": "2026-10-24T11:23:00.000Z",
+    "terakhir_belanja": "2026-10-18",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": true,
+        "barang": "Air Mineral 600ml Dus"
+      },
+      "barang_rusak": {
+        "ada": false,
+        "barang": "",
+        "sumber": ""
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": false,
+        "barang": ""
+      }
+    },
+    "kepuasan": 4,
+    "saran": ""
+  },
+  {
+    "id": "bceca97b-e37a-4f60-8b40-a85de22254c8",
+    "kode": "IGR0013",
+    "nama": "Toko Harapan",
+    "waktu_isi": "2026-12-04T12:36:00.000Z",
+    "terakhir_belanja": "2026-12-03",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": true,
+        "barang": "Air Mineral 600ml Dus"
+      },
+      "barang_rusak": {
+        "ada": false,
+        "barang": "",
+        "sumber": ""
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": false,
+        "barang": ""
+      }
+    },
+    "kepuasan": 5,
+    "saran": ""
+  },
+  {
+    "id": "08c1f0f5-b418-4b3a-bb68-e25eeac50365",
+    "kode": "IGR0014",
+    "nama": "UD Sejahtera",
+    "waktu_isi": "2026-11-11T13:49:00.000Z",
+    "terakhir_belanja": "2026-11-09",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_rusak": {
+        "ada": true,
+        "barang": "Telur Ayam (pecah)",
+        "sumber": "IGR"
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": false,
+        "barang": ""
+      }
+    },
+    "kepuasan": 4,
+    "saran": ""
+  },
+  {
+    "id": "0d088653-0b55-4063-84c1-edfe7ccdafb7",
+    "kode": "IGR0015",
+    "nama": "Warung Mak Ijah",
+    "waktu_isi": "2026-10-18T14:02:00.000Z",
+    "terakhir_belanja": "2026-10-15",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_rusak": {
+        "ada": false,
+        "barang": "",
+        "sumber": ""
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": true,
+        "barang": "Troli kurang"
+      }
+    },
+    "kepuasan": 4,
+    "saran": ""
+  },
+  {
+    "id": "17bcf823-1cc3-45e9-bb7d-ce6ee937c690",
+    "kode": "IGR0016",
+    "nama": "Toko Lancar",
+    "waktu_isi": "2026-12-25T15:15:00.000Z",
+    "terakhir_belanja": "2026-12-21",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": true,
+        "barang": "Beras 5kg"
+      },
+      "barang_rusak": {
+        "ada": false,
+        "barang": "",
+        "sumber": ""
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": false,
+        "barang": ""
+      }
+    },
+    "kepuasan": 3,
+    "saran": "Mohon stok barang kebutuhan pokok diperbanyak."
+  },
+  {
+    "id": "769dce07-c9c2-4daf-b439-9e00d6c6da42",
+    "kode": "IGR0017",
+    "nama": "Grosir Mandiri",
+    "waktu_isi": "2026-11-05T16:28:00.000Z",
+    "terakhir_belanja": "2026-10-31",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": true,
+        "barang": "Beras 5kg"
+      },
+      "barang_rusak": {
+        "ada": false,
+        "barang": "",
+        "sumber": ""
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": false,
+        "barang": ""
+      }
+    },
+    "kepuasan": 5,
+    "saran": ""
+  },
+  {
+    "id": "2d5f59e2-cc30-4062-b6ff-1401aa4a18ea",
+    "kode": "IGR0018",
+    "nama": "Toko Abadi",
+    "waktu_isi": "2026-10-12T17:41:00.000Z",
+    "terakhir_belanja": "2026-10-06",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_rusak": {
+        "ada": true,
+        "barang": "Mie Instan Dus (penyok)",
+        "sumber": "IGR"
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": false,
+        "barang": ""
+      }
+    },
+    "kepuasan": 2,
+    "saran": ""
+  },
+  {
+    "id": "6f697861-36b3-4c9a-9f17-e75d44eb7d94",
+    "kode": "IGR0019",
+    "nama": "Kedai Rindu",
+    "waktu_isi": "2026-12-19T09:54:00.000Z",
+    "terakhir_belanja": "2026-12-18",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_rusak": {
+        "ada": false,
+        "barang": "",
+        "sumber": ""
+      },
+      "promo_tidak_sesuai": {
+        "ada": true,
+        "barang": "Promo Beli 2 Gratis 1 Sabun"
+      },
+      "pelayanan_toko": {
+        "ada": false,
+        "barang": ""
+      }
+    },
+    "kepuasan": 4,
+    "saran": ""
+  },
+  {
+    "id": "029910db-dc33-4b85-87cd-cbea0bef7f4a",
+    "kode": "IGR0020",
+    "nama": "Toko Sentosa",
+    "waktu_isi": "2026-11-26T10:07:00.000Z",
+    "terakhir_belanja": "2026-11-24",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_rusak": {
+        "ada": false,
+        "barang": "",
+        "sumber": ""
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": true,
+        "barang": "Susah ambil barang di rak atas"
+      }
+    },
+    "kepuasan": 3,
+    "saran": ""
+  },
+  {
+    "id": "5967de25-df43-4d17-8555-7c2f2005bc2a",
+    "kode": "IGR0001",
+    "nama": "Toko Berkah",
+    "waktu_isi": "2026-10-06T11:20:00.000Z",
+    "terakhir_belanja": "2026-10-03",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": true,
+        "barang": "Telur Ayam 1 Tray"
+      },
+      "barang_rusak": {
+        "ada": false,
+        "barang": "",
+        "sumber": ""
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": false,
+        "barang": ""
+      }
+    },
+    "kepuasan": 4,
+    "saran": "Mohon stok barang kebutuhan pokok diperbanyak."
+  },
+  {
+    "id": "7f0340b5-b48f-4c43-abb8-e32cacb36207",
+    "kode": "IGR0002",
+    "nama": "UD Sinar Jaya",
+    "waktu_isi": "2026-12-13T12:33:00.000Z",
+    "terakhir_belanja": "2026-12-09",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": true,
+        "barang": "Telur Ayam 1 Tray"
+      },
+      "barang_rusak": {
+        "ada": false,
+        "barang": "",
+        "sumber": ""
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": false,
+        "barang": ""
+      }
+    },
+    "kepuasan": 5,
+    "saran": ""
+  },
+  {
+    "id": "9dce0cc1-2175-43e1-a535-f248a475eccc",
+    "kode": "IGR0003",
+    "nama": "Warung Bu Ani",
+    "waktu_isi": "2026-11-20T13:46:00.000Z",
+    "terakhir_belanja": "2026-11-15",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_rusak": {
+        "ada": true,
+        "barang": "Telur Ayam (pecah)",
+        "sumber": "Klik"
+      },
+      "promo_tidak_sesuai": {
+        "ada": false,
+        "barang": ""
+      },
+      "pelayanan_toko": {
+        "ada": false,
+        "barang": ""
+      }
+    },
+    "kepuasan": 1,
+    "saran": ""
+  },
+  {
+    "id": "b4d74600-8fbe-4889-bfd6-d684b7e8f7f3",
+    "kode": "IGR0004",
+    "nama": "Toko Sumber Rezeki",
+    "waktu_isi": "2026-10-27T14:59:00.000Z",
+    "terakhir_belanja": "2026-10-21",
+    "keluhan": {
+      "harga_berbeda": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_kosong": {
+        "ada": false,
+        "barang": ""
+      },
+      "barang_rusak": {
+        "ada": false,
+        "barang": "",
+        "sumber": ""
+      },
+      "promo_tidak_sesuai": {
+        "ada": true,
+        "barang": "Diskon Minyak Goreng"
+      },
+      "pelayanan_toko": {
+        "ada": false,
+        "barang": ""
+      }
+    },
+    "kepuasan": 4,
+    "saran": ""
+  }
+]

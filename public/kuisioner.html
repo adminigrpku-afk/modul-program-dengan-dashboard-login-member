@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kuisioner Keluhan & Kepuasan Member</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo" aria-hidden="true"><span></span><span></span></div>
+    <div class="brand">Kuisioner Member<small>Member Service Indogrosir Pekanbaru</small></div>
+    <div class="spacer"></div>
+    <button class="btn ghost" id="btnKeluar" type="button">Keluar</button>
+  </header>
+
+  <main class="wrap narrow">
+    <section class="card member-info" id="infoMember">
+      <div class="avatar" id="avatar">?</div>
+      <div>
+        <div><strong id="namaMember">-</strong> <span class="badge" id="kodeMember">-</span></div>
+        <div class="muted" id="terakhirIsi"></div>
+      </div>
+    </section>
+
+    <form class="card" id="formKuisioner" novalidate>
+      <h2>Indikator Pertanyaan</h2>
+      <p class="muted">Pilih <b>Ya</b> jika Anda mengalami kendala tersebut, lalu tuliskan nama barangnya.</p>
+
+      <div class="q">
+        <div class="judul"><span class="num">1</span> Kapan terakhir Anda belanja di Indogrosir?</div>
+        <input type="date" id="terakhirBelanja" required>
+      </div>
+
+      <div id="daftarKeluhan"></div>
+
+      <div class="q">
+        <div class="judul"><span class="num">7</span> Seberapa puas Anda dengan pelayanan kami secara keseluruhan?</div>
+        <div class="pilih rating" id="rating"></div>
+      </div>
+
+      <div class="q">
+        <div class="judul"><span class="num">8</span> Kritik &amp; saran <span class="muted">(opsional)</span></div>
+        <textarea id="saran" maxlength="1000" placeholder="Tuliskan masukan Anda untuk Indogrosir…"></textarea>
+      </div>
+
+      <button type="submit" class="btn block" id="btnKirim">Kirim Kuisioner</button>
+      <div class="alert err" id="pesan" role="alert"></div>
+    </form>
+
+    <section class="card selesai hidden" id="selesai">
+      <div class="cek">✓</div>
+      <h2>Terima kasih!</h2>
+      <p class="muted">Jawaban Anda sudah kami terima dan akan menjadi bahan evaluasi pelayanan Member Service.</p>
+      <a href="/" class="btn navy">Kembali ke Halaman Awal</a>
+    </section>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script>
+    // ---- Proteksi halaman: harus lewat input kode member dulu ----
+    const sesi = JSON.parse(sessionStorage.getItem('member') || 'null');
+    if (!sesi || !sesi.token) { location.replace('/'); throw new Error('Belum memasukkan kode member'); }
+
+    const PERTANYAAN = [
+      { key: 'harga_berbeda',      no: 2, judul: 'Apakah ada barang yang harganya berbeda (rak vs kasir)?', ph: 'Nama barang yang harganya berbeda' },
+      { key: 'barang_kosong',      no: 3, judul: 'Apakah ada barang yang Anda cari tetapi kosong?',         ph: 'Nama barang yang kosong' },
+      { key: 'barang_rusak',       no: 4, judul: 'Apakah Anda menerima barang rusak?',                       ph: 'Nama barang yang rusak', sumber: true },
+      { key: 'promo_tidak_sesuai', no: 5, judul: 'Apakah ada promo yang tidak sesuai?',                      ph: 'Nama promo / barang promo' },
+      { key: 'pelayanan_toko',     no: 6, judul: 'Apakah Anda kesulitan dalam pelayanan toko?',              ph: 'Contoh: kesusahan ambil barang apa / di bagian mana' },
+    ];
+    const RATING = [['😞', 'Sangat tidak puas'], ['🙁', 'Tidak puas'], ['😐', 'Cukup'], ['🙂', 'Puas'], ['😄', 'Sangat puas']];
+
+    // ---- Tampilkan identitas member ----
+    document.getElementById('namaMember').textContent = sesi.member.nama || 'Member';
+    document.getElementById('kodeMember').textContent = sesi.member.kode;
+    document.getElementById('avatar').textContent = (sesi.member.nama || sesi.member.kode).trim()[0].toUpperCase();
+    document.getElementById('terakhirIsi').textContent = sesi.terakhirIsi
+      ? 'Terakhir mengisi kuisioner: ' + fmtTanggal(sesi.terakhirIsi, true)
+      : 'Ini kuisioner pertama Anda.';
+    const tgl = document.getElementById('terakhirBelanja');
+    tgl.max = new Date().toISOString().slice(0, 10);
+
+    // ---- Render pertanyaan keluhan ----
+    const wadah = document.getElementById('daftarKeluhan');
+    wadah.innerHTML = PERTANYAAN.map((p) => `
+      <div class="q" data-key="${p.key}">
+        <div class="judul"><span class="num">${p.no}</span> ${p.judul}</div>
+        <div class="pilih">
+          <input type="radio" name="${p.key}" id="${p.key}_tidak" value="tidak" checked><label for="${p.key}_tidak">Tidak</label>
+          <input type="radio" name="${p.key}" id="${p.key}_ya" value="ya"><label for="${p.key}_ya">Ya</label>
+        </div>
+        <div class="detail" id="${p.key}_detail">
+          <div class="${p.sumber ? 'row2' : ''}">
+            <div>
+              <label for="${p.key}_barang">Keterangan</label>
+              <input type="text" id="${p.key}_barang" maxlength="300" placeholder="${p.ph}">
+            </div>
+            ${p.sumber ? `<div>
+              <label for="${p.key}_sumber">Belanja via</label>
+              <select id="${p.key}_sumber"><option value="IGR">Toko (IGR)</option><option value="Klik">Klik Indogrosir</option></select>
+            </div>` : ''}
+          </div>
+        </div>
+      </div>`).join('');
+    wadah.addEventListener('change', (e) => {
+      if (e.target.type !== 'radio') return;
+      const det = document.getElementById(e.target.name + '_detail');
+      det.classList.toggle('show', e.target.value === 'ya');
+      if (e.target.value === 'ya') document.getElementById(e.target.name + '_barang').focus();
+    });
+
+    document.getElementById('rating').innerHTML = RATING.map(([emo, teks], i) =>
+      `<input type="radio" name="kepuasan" id="r${i + 1}" value="${i + 1}"><label for="r${i + 1}"><span>${emo}</span>${teks}</label>`).join('');
+
+    // ---- Kirim ----
+    const form = document.getElementById('formKuisioner');
+    const pesan = document.getElementById('pesan');
+    const btn = document.getElementById('btnKirim');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      pesan.classList.remove('show');
+      const keluhan = {};
+      for (const p of PERTANYAAN) {
+        const ada = document.getElementById(p.key + '_ya').checked;
+        keluhan[p.key] = { ada, barang: document.getElementById(p.key + '_barang').value.trim() };
+        if (p.sumber) keluhan[p.key].sumber = document.getElementById(p.key + '_sumber').value;
+        if (ada && !keluhan[p.key].barang) {
+          document.getElementById(p.key + '_barang').focus();
+          return showAlert(pesan, 'Mohon isi keterangan pada pertanyaan nomor ' + p.no + '.');
+        }
+      }
+      if (!tgl.value) { tgl.focus(); return showAlert(pesan, 'Mohon isi tanggal terakhir belanja (nomor 1).'); }
+      const r = form.querySelector('input[name=kepuasan]:checked');
+      if (!r) return showAlert(pesan, 'Mohon pilih tingkat kepuasan (nomor 7).');
+
+      btn.disabled = true; btn.textContent = 'Mengirim…';
+      try {
+        await apiFetch('/api/member/kuisioner', {
+          method: 'POST', token: sesi.token,
+          body: { terakhir_belanja: tgl.value, keluhan, kepuasan: Number(r.value), saran: document.getElementById('saran').value },
+        });
+        sessionStorage.removeItem('member');
+        form.classList.add('hidden');
+        document.getElementById('btnKeluar').classList.add('hidden');
+        document.getElementById('selesai').classList.remove('hidden');
+        window.scrollTo(0, 0);
+      } catch (err) {
+        showAlert(pesan, err.message);
+        if (err.status === 401) setTimeout(() => { sessionStorage.removeItem('member'); location.replace('/'); }, 1800);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Kirim Kuisioner';
+      }
+    });
+
+    document.getElementById('btnKeluar').addEventListener('click', () => {
+      sessionStorage.removeItem('member');
+      location.replace('/');
+    });
+  </script>
+</body>
+</html>

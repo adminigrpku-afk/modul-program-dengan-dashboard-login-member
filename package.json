@@ -1,0 +1,11 @@
+{
+  "name": "dashboard-keluhan-igr",
+  "version": "1.0.0",
+  "description": "Dashboard Monitoring Keluhan dan Kepuasan Pelanggan - Member Service Indogrosir Pekanbaru",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk Kode Member — Survei Keluhan & Kepuasan</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="hero">
+    <form class="login-card" id="formLogin" autocomplete="off" novalidate>
+      <div class="logo" aria-hidden="true"><span></span><span></span></div>
+      <h1>Survei Keluhan &amp; Kepuasan Member</h1>
+      <p class="sub">Member Service Indogrosir Pekanbaru. Masukkan kode member Anda untuk mengisi kuisioner.</p>
+
+      <label for="kode">Kode Member</label>
+      <input id="kode" name="kode" class="kode-input" type="text" inputmode="text"
+             placeholder="Contoh: IGR0001" maxlength="20" required autofocus>
+
+      <button type="submit" class="btn block" id="btnMasuk">Masuk</button>
+      <div class="alert err" id="pesan" role="alert"></div>
+
+      <a class="link-admin" href="/admin.html">Login Admin / Dashboard Monitoring →</a>
+    </form>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script>
+    const form = document.getElementById('formLogin');
+    const input = document.getElementById('kode');
+    const pesan = document.getElementById('pesan');
+    const btn = document.getElementById('btnMasuk');
+
+    // Kode member juga bisa dibawa lewat link, mis. /?kode=IGR0001 (untuk blast link ke grup)
+    const q = new URLSearchParams(location.search).get('kode');
+    if (q) input.value = q.toUpperCase();
+
+    input.addEventListener('input', () => { input.value = input.value.toUpperCase(); pesan.classList.remove('show'); });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const kode = input.value.trim();
+      if (!kode) return showAlert(pesan, 'Kode member wajib diisi.');
+      btn.disabled = true; btn.textContent = 'Memeriksa…';
+      try {
+        const data = await apiFetch('/api/member/login', { method: 'POST', body: { kode } });
+        sessionStorage.setItem('member', JSON.stringify(data));
+        location.href = '/kuisioner.html';
+      } catch (err) {
+        showAlert(pesan, err.message);
+        input.select();
+      } finally {
+        btn.disabled = false; btn.textContent = 'Masuk';
+      }
+    });
+  </script>
+</body>
+</html>
