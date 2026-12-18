@@ -31,8 +31,8 @@ async function adminGet(url) {
 /* ---------- Tab ---------- */
 document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
   document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('active', x === b));
-  ['tabRingkasan', 'tabData', 'tabMember'].forEach((t) => $(t).classList.toggle('hidden', t !== b.dataset.tab));
-  document.querySelector('.filter').classList.toggle('hidden', b.dataset.tab === 'tabMember');
+  ['tabRingkasan', 'tabData', 'tabMember', 'tabImport'].forEach((t) => $(t).classList.toggle('hidden', t !== b.dataset.tab));
+  document.querySelector('.filter').classList.toggle('hidden', ['tabMember', 'tabImport'].includes(b.dataset.tab));
 }));
 
 /* ---------- Filter periode ---------- */
@@ -63,7 +63,7 @@ $('btnExport').addEventListener('click', async (e) => {
 
 /* ---------- Muat data ---------- */
 async function muatSemua() {
-  await Promise.all([muatRekap(), muatData(), muatMember()]);
+  await Promise.all([muatRekap(), muatData(), muatMember(), muatImport()]);
 }
 
 async function muatRekap() {
@@ -108,35 +108,152 @@ async function muatData() {
 }
 
 /* ---------- Member ---------- */
-let daftarMember = [];
+let timerCari;
 async function muatMember() {
-  daftarMember = await adminGet('/api/admin/members');
-  tampilMember();
-}
-function tampilMember() {
-  const q = $('cariMember').value.trim().toUpperCase();
-  const list = daftarMember.filter((m) => !q || m.kode.includes(q) || (m.nama || '').toUpperCase().includes(q));
-  $('jmlMember').textContent = daftarMember.length;
-  $('tblMember').innerHTML = list.map((m) => {
+  const q = $('cariMember').value.trim();
+  const r = await adminGet('/api/admin/members?limit=100&q=' + encodeURIComponent(q));
+  $('jmlMember').textContent = r.total.toLocaleString('id-ID');
+  $('infoCari').textContent = `${r.aktif.toLocaleString('id-ID')} aktif · ` +
+    (q ? `${r.ditemukan.toLocaleString('id-ID')} cocok dengan "${q}"` : 'ketik kode / nama untuk mencari') +
+    (r.ditemukan > r.items.length ? ` · menampilkan ${r.items.length} pertama` : '');
+  $('tblMember').innerHTML = r.items.map((m) => {
     const link = `${location.origin}/?kode=${encodeURIComponent(m.kode)}`;
-    return `<tr><td><b>${esc(m.kode)}</b></td><td>${esc(m.nama)}</td>
+    return `<tr><td><button class="link-kode" data-riwayat="${esc(m.kode)}">${esc(m.kode)}</button></td><td>${esc(m.nama)}</td>
+      <td>${esc(m.kategori || '')}</td>
+      <td><span class="status ${m.aktif === false ? 'off' : ''}">${m.aktif === false ? 'Nonaktif' : 'Aktif'}</span></td>
       <td><button class="btn small" data-salin="${esc(link)}">Salin link</button></td>
       <td><button class="btn small danger" data-hapus="${esc(m.kode)}">Hapus</button></td></tr>`;
-  }).join('') || '<tr><td colspan="4" class="muted">Belum ada member.</td></tr>';
+  }).join('') || '<tr><td colspan="6" class="muted">Tidak ada member.</td></tr>';
 }
-$('cariMember').addEventListener('input', tampilMember);
+$('cariMember').addEventListener('input', () => { clearTimeout(timerCari); timerCari = setTimeout(muatMember, 300); });
 $('tblMember').addEventListener('click', async (e) => {
-  const salin = e.target.dataset.salin, hapus = e.target.dataset.hapus;
+  const salin = e.target.dataset.salin, hapus = e.target.dataset.hapus, rw = e.target.dataset.riwayat;
+  if (rw) return bukaRiwayat(rw);
   if (salin) {
     await navigator.clipboard.writeText(salin).catch(() => prompt('Salin link berikut:', salin));
     e.target.textContent = 'Tersalin ✓';
     setTimeout(() => (e.target.textContent = 'Salin link'), 1500);
   }
-  if (hapus && confirm(`Hapus member ${hapus}?`)) {
+  if (hapus && confirm(`Hapus member ${hapus} dari daftar login?`)) {
     await apiFetch('/api/admin/members/' + encodeURIComponent(hapus), { method: 'DELETE', token });
     muatMember();
   }
 });
+
+/* ---------- Riwayat satu member ---------- */
+const JENIS = { baru: 'Pertama kali tercatat (import)', ubah: 'Data berubah', nonaktif: 'Tidak ada di data import → nonaktif', 'aktif-kembali': 'Muncul lagi di data import → aktif' };
+const LABEL_KEL = { harga_berbeda: 'Harga beda', barang_kosong: 'Barkos', barang_rusak: 'Rusak', promo_tidak_sesuai: 'Promo', pelayanan_toko: 'Pelayanan' };
+async function bukaRiwayat(kode) {
+  const panel = $('panelRiwayat');
+  panel.classList.remove('hidden');
+  $('rwJudul').textContent = 'Riwayat Member ' + kode;
+  $('rwInfo').textContent = 'Memuat…'; $('rwTimeline').innerHTML = ''; $('rwProfil').innerHTML = ''; $('rwKuis').innerHTML = '';
+  panel.scrollIntoView({ behavior: 'smooth' });
+  try {
+    const r = await adminGet('/api/admin/member-riwayat/' + encodeURIComponent(kode));
+    const nama = r.login?.nama || (r.profil.find(([k]) => k === 'NAMA MEMBER') || [])[1] || '';
+    $('rwJudul').textContent = `Riwayat Member ${r.kode}${nama ? ' — ' + nama : ''}`;
+    $('rwInfo').innerHTML = r.pertama
+      ? `Status: <span class="status ${r.aktif ? '' : 'off'}">${r.aktif ? 'Aktif' : 'Nonaktif'}</span> · pertama tercatat ${fmtTanggal(r.pertama, true)} · terakhir ada di import ${fmtTanggal(r.terakhir, true)}`
+      : 'Member ini ditambahkan manual (belum pernah ada di file import).';
+    $('rwTimeline').innerHTML = r.riwayat.map((x) => `<li><div class="tgl">${x.waktu ? fmtTanggal(x.waktu, true) : '-'}</div>
+        <div>${JENIS[x.jenis] || x.jenis} <span class="muted">${esc(x.file)}</span></div>
+        ${x.ubah ? '<div class="ubah">' + Object.entries(x.ubah).map(([k, [a, b]]) => `<div><b>${esc(k)}</b>: <del>${esc(a) || '(kosong)'}</del> → <ins>${esc(b) || '(kosong)'}</ins></div>`).join('') + '</div>' : ''}
+      </li>`).join('') || '<li class="muted">Belum ada riwayat.</li>';
+    $('rwProfil').innerHTML = r.profil.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v) || '<span class="muted">-</span>'}</td></tr>`).join('') ||
+      '<tr><td class="muted">Belum ada data dari import.</td></tr>';
+    $('rwKuis').innerHTML = r.kuisioner.length
+      ? '<ul style="margin:0;padding-left:1.1rem;font-size:.9rem">' + r.kuisioner.reverse().map((k) => `<li>${fmtTanggal(k.waktu_isi, true)} · kepuasan ${k.kepuasan}/5 · ${k.keluhan.map((x) => `<span class="tag">${LABEL_KEL[x]}</span>`).join('') || 'tanpa keluhan'}</li>`).join('') + '</ul>'
+      : '<p class="muted">Belum pernah mengisi kuisioner.</p>';
+  } catch (err) { $('rwInfo').textContent = err.message; }
+}
+$('rwTutup').addEventListener('click', () => $('panelRiwayat').classList.add('hidden'));
+
+/* ---------- Import member dari Excel ---------- */
+let fileDipilih = null;
+const fmtUkuran = (b) => b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.ceil(b / 1024) + ' KB';
+function pilihFile(f) {
+  fileDipilih = f || null;
+  $('namaFile').textContent = f ? `${f.name} (${fmtUkuran(f.size)})` : 'Belum ada file dipilih';
+  $('btnUpload').disabled = !f;
+}
+$('fileImport').addEventListener('change', (e) => pilihFile(e.target.files[0]));
+const dz = $('dropZone');
+['dragenter', 'dragover'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('drag'); }));
+['dragleave', 'drop'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove('drag'); }));
+dz.addEventListener('drop', (e) => pilihFile(e.dataTransfer.files[0]));
+document.querySelectorAll('input[name=modeImport]').forEach((r) => r.addEventListener('change', () => {
+  $('ketMode').innerHTML = r.value === 'ganti'
+    ? '⚠️ Pakai hanya jika file berisi <b>SELURUH</b> member. Member yang sebelumnya pernah diimport tetapi tidak ada di file ini akan <b>dinonaktifkan</b> (tidak bisa mengisi kuisioner). Datanya tidak dihapus.'
+    : 'Member baru ditambahkan, member yang sudah ada diperbarui. Member yang tidak ada di file <b>tidak</b> diubah. Aman untuk file sebagian (per outlet / per wilayah).';
+}));
+
+$('btnUpload').addEventListener('click', async () => {
+  if (!fileDipilih) return;
+  const mode = document.querySelector('input[name=modeImport]:checked').value;
+  if (mode === 'ganti' && !confirm('Mode "Data lengkap" akan menonaktifkan member yang tidak ada di file ini. Lanjutkan?')) return;
+  const btn = $('btnUpload'); btn.disabled = true;
+  $('hasilImport').innerHTML = '';
+  try {
+    let body = fileDipilih, headers = { Authorization: 'Bearer ' + token };
+    // Kompres dulu di browser (file 60 MB → ± 5 MB) supaya upload lewat HP / internet lebih cepat
+    if (window.CompressionStream) {
+      showAlert($('pesanImport'), 'Menyiapkan file…', 'ok');
+      body = await new Response(fileDipilih.stream().pipeThrough(new CompressionStream('gzip'))).blob();
+      headers['X-Gzip'] = '1';
+    }
+    showAlert($('pesanImport'), `Mengupload ${fmtUkuran(body.size)} & memproses data… (bisa ± 1 menit untuk file besar)`, 'ok');
+    const res = await fetch(`/api/admin/import-member?mode=${mode}&file=${encodeURIComponent(fileDipilih.name)}`, { method: 'POST', headers, body });
+    const r = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(r.error || 'Import gagal (' + res.status + ').');
+    showAlert($('pesanImport'), `Import berhasil: ${r.member.toLocaleString('id-ID')} member diproses dari "${r.file}".`, 'ok');
+    const n = (v) => Number(v).toLocaleString('id-ID');
+    $('hasilImport').innerHTML = `<div class="ringkas">
+        <div><b>${n(r.member)}</b>member di file</div><div><b>${n(r.baru)}</b>member baru</div>
+        <div><b>${n(r.berubah)}</b>data berubah</div><div><b>${n(r.sama)}</b>tidak berubah</div>
+        ${r.nonaktif ? `<div><b>${n(r.nonaktif)}</b>dinonaktifkan</div>` : ''}${r.aktifKembali ? `<div><b>${n(r.aktifKembali)}</b>aktif kembali</div>` : ''}
+        <div><b>${n(r.totalMember)}</b>total member terdaftar</div></div>
+      ${r.duplikat ? `<p class="muted">⚠️ ${r.duplikat} kode member muncul lebih dari sekali di file (dipakai baris terakhir).</p>` : ''}
+      ${r.tanpaKode ? `<p class="muted">⚠️ ${r.tanpaKode} baris tanpa kode member dilewati.</p>` : ''}
+      ${r.kolomBerubah.length ? '<p class="muted">Kolom yang paling sering berubah: ' + r.kolomBerubah.map(([k, v]) => `${esc(k)} (${n(v)})`).join(', ') + '</p>' : ''}`;
+    pilihFile(null); $('fileImport').value = '';
+    muatImport(); muatMember();
+  } catch (err) {
+    showAlert($('pesanImport'), err.message);
+  } finally { btn.disabled = !fileDipilih; }
+});
+
+async function unduh(url, namaDefault) {
+  const res = await fetch(url, { headers: { Authorization: 'Bearer ' + token } });
+  if (!res.ok) return alert('Gagal mengunduh file.');
+  const cd = res.headers.get('Content-Disposition') || '';
+  const nama = decodeURIComponent((cd.match(/filename="([^"]+)"/) || [])[1] || namaDefault);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(await res.blob()); a.download = nama; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+async function muatImport() {
+  const r = await adminGet('/api/admin/import-member');
+  $('infoPenyimpanan').textContent = `${r.imports.length} kali import · ${r.jumlahMaster.toLocaleString('id-ID')} member tercatat di riwayat · penyimpanan backup ${fmtUkuran(r.ukuran)}`;
+  $('tblImport').innerHTML = r.imports.map((x) => `<tr>
+      <td>${fmtTanggal(x.waktu, true)}</td><td>${esc(x.file)}<div class="muted">${x.mode === 'ganti' ? 'Data lengkap' : 'Tambah & perbarui'} · ${fmtUkuran(x.ukuranFile)}</div></td>
+      <td class="num">${x.member.toLocaleString('id-ID')}</td><td class="num">${x.baru.toLocaleString('id-ID')}</td>
+      <td class="num">${x.berubah.toLocaleString('id-ID')}</td><td class="num">${x.nonaktif.toLocaleString('id-ID')}</td>
+      <td style="white-space:nowrap"><button class="btn small" data-file="${x.id}">File asli</button> <button class="btn small" data-ubah="${x.id}">Perubahan</button></td>
+      <td><button class="btn small danger" data-hapusimport="${x.id}" title="Hapus file backup import ini">Hapus</button></td></tr>`).join('')
+    || '<tr><td colspan="8" class="muted">Belum pernah import.</td></tr>';
+}
+$('tblImport').addEventListener('click', async (e) => {
+  const d = e.target.dataset;
+  if (d.file) unduh(`/api/admin/import-member/${d.file}/file`, 'backup.xls');
+  if (d.ubah) unduh(`/api/admin/import-member/${d.ubah}/perubahan.csv`, 'perubahan.csv');
+  if (d.hapusimport && confirm('Hapus file backup & daftar perubahan import ini? Data member terbaru dan riwayat per member tetap tersimpan.')) {
+    await apiFetch('/api/admin/import-member/' + d.hapusimport, { method: 'DELETE', token });
+    muatImport();
+  }
+});
+$('btnBackupMaster').addEventListener('click', (e) => { e.preventDefault(); unduh('/api/admin/member-master.csv', 'backup-data-member.csv'); });
+
 $('btnImpor').addEventListener('click', async () => {
   const members = $('impor').value.split(/\r?\n/).map((l) => l.split(/[,;\t]/)).filter((c) => c[0] && c[0].trim())
     .map(([kode, ...nama]) => ({ kode, nama: nama.join(' ').trim() }));

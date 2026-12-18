@@ -36,6 +36,7 @@
         <button class="active" data-tab="tabRingkasan">Ringkasan</button>
         <button data-tab="tabData">Data Kuisioner</button>
         <button data-tab="tabMember">Data Member</button>
+        <button data-tab="tabImport">Import Member</button>
       </div>
 
       <section class="card filter no-print">
@@ -127,11 +128,69 @@
         </section>
         <section class="card">
           <h2>Daftar Member <span class="badge" id="jmlMember">0</span></h2>
-          <input type="text" id="cariMember" placeholder="Cari kode / nama…" style="margin-bottom:.75rem">
+          <input type="text" id="cariMember" placeholder="Cari kode / nama…" style="margin-bottom:.5rem">
+          <p class="muted" id="infoCari" style="margin:0 0 .5rem"></p>
           <div class="tbl-scroll">
             <table>
-              <thead><tr><th>Kode</th><th>Nama</th><th>Link Kuisioner</th><th></th></tr></thead>
+              <thead><tr><th>Kode</th><th>Nama</th><th>Kategori</th><th>Status</th><th>Link Kuisioner</th><th></th></tr></thead>
               <tbody id="tblMember"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card hidden" id="panelRiwayat">
+          <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+            <h2 style="margin:0" id="rwJudul">Riwayat Member</h2>
+            <span class="spacer" style="flex:1"></span>
+            <button class="btn small" type="button" id="rwTutup">Tutup</button>
+          </div>
+          <p class="muted" id="rwInfo"></p>
+          <div class="grid2">
+            <div>
+              <h3 class="sub-h">Riwayat perubahan</h3>
+              <ol class="timeline" id="rwTimeline"></ol>
+              <h3 class="sub-h">Kuisioner yang pernah diisi</h3>
+              <div id="rwKuis"></div>
+            </div>
+            <div>
+              <h3 class="sub-h">Data terbaru</h3>
+              <div class="tbl-scroll"><table class="tbl-profil"><tbody id="rwProfil"></tbody></table></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Tab Import Member -->
+      <div id="tabImport" class="hidden">
+        <section class="card">
+          <h2>Import Data Member dari Excel</h2>
+          <p class="muted">Upload file <b>Pemetaan</b> (.xls hasil export sistem) atau file <b>.csv</b>. Setiap import otomatis
+            disimpan sebagai <b>backup</b> dan perubahan data tiap member dicatat sebagai <b>riwayat</b>.</p>
+          <div class="upload" id="dropZone">
+            <input type="file" id="fileImport" accept=".xls,.csv,.htm,.html,.txt">
+            <label for="fileImport"><b>Pilih file</b> atau tarik file ke sini</label>
+            <div class="muted" id="namaFile">Belum ada file dipilih</div>
+          </div>
+          <div class="pilih" style="margin-top:1rem">
+            <input type="radio" name="modeImport" id="modePerbarui" value="perbarui" checked><label for="modePerbarui">Tambah &amp; perbarui</label>
+            <input type="radio" name="modeImport" id="modeGanti" value="ganti"><label for="modeGanti">Data lengkap (nonaktifkan yang tidak ada)</label>
+          </div>
+          <p class="muted" id="ketMode" style="margin:.5rem 0 0">Member baru ditambahkan, member yang sudah ada diperbarui. Member yang tidak ada di file <b>tidak</b> diubah. Aman untuk file sebagian (per outlet / per wilayah).</p>
+          <button class="btn navy" id="btnUpload" type="button" style="margin-top:1rem" disabled>Import Sekarang</button>
+          <div class="alert" id="pesanImport"></div>
+          <div id="hasilImport"></div>
+        </section>
+
+        <section class="card">
+          <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+            <h2 style="margin:0">Riwayat Import &amp; Backup</h2>
+            <span style="flex:1"></span>
+            <a class="btn small" href="#" id="btnBackupMaster">⬇ Backup semua data member (CSV)</a>
+          </div>
+          <p class="muted" id="infoPenyimpanan"></p>
+          <div class="tbl-scroll">
+            <table>
+              <thead><tr><th>Waktu Import</th><th>File</th><th class="num">Member</th><th class="num">Baru</th><th class="num">Berubah</th><th class="num">Nonaktif</th><th>Unduh</th><th></th></tr></thead>
+              <tbody id="tblImport"></tbody>
             </table>
           </div>
         </section>

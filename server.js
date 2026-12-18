@@ -14,6 +14,8 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const zlib = require('zlib');
+const { RiwayatMember } = require('./lib/member-import');
 
 const PORT = process.env.PORT || 3000;
 const ADMIN_PIN = process.env.ADMIN_PIN || 'admin123';
@@ -47,6 +49,26 @@ if (!fs.existsSync(FILE_MEMBERS)) writeJson(FILE_MEMBERS, []);
 if (!fs.existsSync(FILE_RESPONSES)) writeJson(FILE_RESPONSES, []);
 
 const normKode = (k) => String(k || '').trim().toUpperCase();
+
+/* ---------------- Data member (cache di memori, bisa puluhan ribu baris) ---------------- */
+let memberCache = null; // { list, idx: Map(kode -> index) }
+function members() {
+  if (!memberCache) {
+    const list = readJson(FILE_MEMBERS, []);
+    memberCache = { list, idx: new Map(list.map((x, i) => [normKode(x.kode), i])) };
+  }
+  return memberCache;
+}
+function cariMember(kode) {
+  const c = members(); const i = c.idx.get(normKode(kode));
+  return i === undefined ? null : c.list[i];
+}
+function simpanMembers(list) {
+  fs.writeFileSync(FILE_MEMBERS + '.tmp', JSON.stringify(list));
+  fs.renameSync(FILE_MEMBERS + '.tmp', FILE_MEMBERS);
+  memberCache = null;
+}
+const riwayatMember = new RiwayatMember(DATA_DIR);
 
 /* ---------------- Sesi sederhana (token di memori) ---------------- */
 const sessions = new Map(); // token -> { role, kode, exp }
@@ -86,6 +108,14 @@ function serveStatic(req, res, pathname) {
     if (err) { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('Halaman tidak ditemukan'); }
     res.writeHead(200, { 'Content-Type': (MIME[path.extname(file)] || 'application/octet-stream') + '; charset=utf-8' });
     res.end(buf);
+  });
+}
+function readRaw(req, max) {
+  return new Promise((resolve, reject) => {
+    const parts = []; let n = 0;
+    req.on('data', (c) => { n += c.length; if (n > max) { reject(new Error('File terlalu besar.')); req.destroy(); } else parts.push(c); });
+    req.on('end', () => resolve(Buffer.concat(parts)));
+    req.on('error', reject);
   });
 }
 const clean = (v, max = 300) => String(v ?? '').trim().slice(0, max);
@@ -157,7 +187,7 @@ async function api(req, res, url) {
     const { kode } = await readBody(req);
     const k = normKode(kode);
     if (!k) return send(res, 400, { error: 'Kode member wajib diisi.' });
-    const member = readJson(FILE_MEMBERS, []).find((x) => normKode(x.kode) === k);
+    const member = cariMember(k);
     if (!member) return send(res, 404, { error: 'Kode member tidak terdaftar. Silakan hubungi Member Service.' });
     if (member.aktif === false) return send(res, 403, { error: 'Kode member tidak aktif.' });
     const last = readJson(FILE_RESPONSES, []).filter((r) => r.kode === k).pop();
@@ -182,7 +212,7 @@ async function api(req, res, url) {
       if (k.key === 'barang_rusak') keluhan[k.key].sumber = ada && ['Klik', 'IGR'].includes(a.sumber) ? a.sumber : '';
       if (ada && !keluhan[k.key].barang) return send(res, 400, { error: `Mohon isi keterangan untuk "${k.label}".` });
     }
-    const member = readJson(FILE_MEMBERS, []).find((x) => normKode(x.kode) === s.kode) || {};
+    const member = cariMember(s.kode) || {};
     const all = readJson(FILE_RESPONSES, []);
     const rec = {
       id: crypto.randomUUID(),
@@ -242,29 +272,88 @@ async function api(req, res, url) {
       return res.end('\ufeff' + [head.join(','), ...rows].join('\n'));
     }
 
-    if (p === '/api/admin/members' && m === 'GET') return send(res, 200, readJson(FILE_MEMBERS, []));
+    // Daftar member dengan pencarian (dibatasi agar ringan walau puluhan ribu member)
+    if (p === '/api/admin/members' && m === 'GET') {
+      const q = normKode(url.searchParams.get('q'));
+      const limit = Math.min(Number(url.searchParams.get('limit')) || 100, 500);
+      const { list } = members();
+      const cocok = q ? list.filter((x) => x.kode.includes(q) || String(x.nama || '').toUpperCase().includes(q)) : list;
+      return send(res, 200, { total: list.length, aktif: list.filter((x) => x.aktif !== false).length, ditemukan: cocok.length, items: cocok.slice(0, limit) });
+    }
+
+    /* ----- Import data member dari Excel (Pemetaan) + riwayat ----- */
+    if (p === '/api/admin/import-member' && m === 'POST') {
+      let buf = await readRaw(req, 400 * 1024 * 1024);
+      if (req.headers['x-gzip'] === '1') buf = zlib.gunzipSync(buf);
+      const namaFile = clean(url.searchParams.get('file') || 'import.xls', 200);
+      const mode = url.searchParams.get('mode') === 'ganti' ? 'ganti' : 'perbarui';
+      let hasil;
+      try { hasil = riwayatMember.importFile(buf, namaFile, mode); }
+      catch (e) { return send(res, 400, { error: e.message }); }
+      // Perbarui daftar login member (member yang ditambah manual tetap ada)
+      const list = members().list.slice();
+      const idx = new Map(list.map((x, i) => [normKode(x.kode), i]));
+      for (const x of hasil.memberLogin) {
+        if (idx.has(x.kode)) list[idx.get(x.kode)] = { ...list[idx.get(x.kode)], ...x };
+        else { idx.set(x.kode, list.length); list.push(x); }
+      }
+      for (const k of hasil.nonaktifKode) if (idx.has(k)) list[idx.get(k)].aktif = false;
+      simpanMembers(list);
+      return send(res, 200, { ...hasil.ringkasan, totalMember: list.length });
+    }
+    if (p === '/api/admin/import-member' && m === 'GET') {
+      return send(res, 200, { imports: riwayatMember.daftarImport().reverse(), ukuran: riwayatMember.ukuranPenyimpanan(), jumlahMaster: Object.keys(riwayatMember.master().member).length });
+    }
+    let mm;
+    if ((mm = p.match(/^\/api\/admin\/import-member\/([\w-]+)\/(file|perubahan\.csv)$/)) && m === 'GET') {
+      if (mm[2] === 'file') {
+        const f = riwayatMember.fileAsli(mm[1]);
+        if (!f) return send(res, 404, { error: 'File backup tidak ditemukan.' });
+        res.writeHead(200, { 'Content-Type': 'application/vnd.ms-excel', 'Content-Disposition': `attachment; filename="${encodeURIComponent(f.nama)}"` });
+        return res.end(f.buf);
+      }
+      const csv = riwayatMember.perubahanCsv(mm[1]);
+      if (!csv) return send(res, 404, { error: 'Data perubahan tidak ditemukan.' });
+      res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="perubahan-member-${mm[1]}.csv"` });
+      return res.end(csv);
+    }
+    if ((mm = p.match(/^\/api\/admin\/import-member\/([\w-]+)$/)) && m === 'DELETE') {
+      return riwayatMember.hapusImport(mm[1]) ? send(res, 200, { ok: true }) : send(res, 404, { error: 'Import tidak ditemukan.' });
+    }
+    if (p === '/api/admin/member-master.csv' && m === 'GET') {
+      res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="backup-data-member-${new Date().toISOString().slice(0, 10)}.csv"` });
+      return res.end(riwayatMember.masterCsv());
+    }
+    if ((mm = p.match(/^\/api\/admin\/member-riwayat\/(.+)$/)) && m === 'GET') {
+      const kode = normKode(decodeURIComponent(mm[1]));
+      const r = riwayatMember.riwayat(kode);
+      const login = cariMember(kode);
+      if (!r && !login) return send(res, 404, { error: `Member ${kode} tidak ditemukan.` });
+      const responden = readJson(FILE_RESPONSES, []).filter((x) => x.kode === kode).map((x) => ({ waktu_isi: x.waktu_isi, kepuasan: x.kepuasan, keluhan: Object.keys(x.keluhan).filter((k) => x.keluhan[k].ada) }));
+      return send(res, 200, { kode, login, ...(r || { profil: [], riwayat: [] }), kuisioner: responden });
+    }
 
     // Tambah / impor member. Body: { members: [{kode, nama}] }
     if (p === '/api/admin/members' && m === 'POST') {
       const { members } = await readBody(req);
       if (!Array.isArray(members)) return send(res, 400, { error: 'Format data salah.' });
-      const list = readJson(FILE_MEMBERS, []);
+      const list = members().list.slice();
       const idx = new Map(list.map((x, i) => [normKode(x.kode), i]));
       let tambah = 0, ubah = 0;
       for (const x of members) {
         const k = normKode(x.kode);
         if (!k) continue;
         const rec = { kode: k, nama: clean(x.nama, 100), aktif: true };
-        if (idx.has(k)) { list[idx.get(k)] = rec; ubah++; } else { idx.set(k, list.length); list.push(rec); tambah++; }
+        if (idx.has(k)) { list[idx.get(k)] = { ...list[idx.get(k)], ...rec }; ubah++; } else { idx.set(k, list.length); list.push(rec); tambah++; }
       }
-      writeJson(FILE_MEMBERS, list);
+      simpanMembers(list);
       return send(res, 200, { tambah, ubah, total: list.length });
     }
 
     if (p.startsWith('/api/admin/members/') && m === 'DELETE') {
       const k = normKode(decodeURIComponent(p.split('/').pop()));
-      const list = readJson(FILE_MEMBERS, []).filter((x) => normKode(x.kode) !== k);
-      writeJson(FILE_MEMBERS, list);
+      const list = members().list.filter((x) => normKode(x.kode) !== k);
+      simpanMembers(list);
       return send(res, 200, { total: list.length });
     }
   }

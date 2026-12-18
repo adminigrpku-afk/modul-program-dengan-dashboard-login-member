@@ -1,3 +1,8 @@
 node_modules/
 *.tmp
 .env
+
+# Data member asli & backup import TIDAK boleh masuk GitHub (repo publik)
+data/riwayat-member/
+*.xls
+*.xlsx

@@ -178,6 +178,27 @@ tfoot td { font-weight: 800; }
 .hidden { display: none !important; }
 .tag { display: inline-block; font-size: .75rem; padding: .05rem .45rem; border-radius: 6px; background: #fdecea; color: #8e1c1c; margin: 0 .25rem .2rem 0; }
 
+/* ---------- Import member ---------- */
+.upload { border: 2px dashed #b8c4d1; border-radius: 12px; padding: 1.5rem; text-align: center; background: #f8fafc; }
+.upload.drag { border-color: var(--biru); background: #eef5fc; }
+.upload input { display: none; }
+.upload label { cursor: pointer; color: var(--biru); font-weight: 600; }
+.ringkas { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .75rem; margin-top: 1rem; }
+.ringkas div { background: #f3f6f9; border-radius: 10px; padding: .6rem .8rem; }
+.ringkas b { display: block; font-size: 1.4rem; color: var(--navy); }
+.sub-h { font-size: .95rem; color: var(--navy); margin: 1rem 0 .5rem; }
+.timeline { list-style: none; padding: 0; margin: 0; border-left: 3px solid var(--garis); }
+.timeline li { position: relative; padding: 0 0 .9rem 1rem; font-size: .9rem; }
+.timeline li::before { content: ''; position: absolute; left: -8px; top: 4px; width: 13px; height: 13px; border-radius: 50%; background: var(--kuning); border: 2px solid #fff; }
+.timeline .tgl { font-weight: 700; color: var(--navy); }
+.timeline .ubah { margin: .2rem 0 0; font-size: .85rem; }
+.timeline .ubah del { color: #8e1c1c; } .timeline .ubah ins { color: var(--ok); text-decoration: none; font-weight: 600; }
+.tbl-profil th { width: 40%; background: #f3f6f9; font-weight: 600; font-size: .82rem; }
+.tbl-profil td { font-size: .88rem; word-break: break-word; }
+.status { font-size: .75rem; font-weight: 700; padding: .1rem .5rem; border-radius: 6px; background: #e8f5e9; color: #1b5e20; }
+.status.off { background: #eceff1; color: #546e7a; }
+.link-kode { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--biru); cursor: pointer; text-decoration: underline; }
+
 @media (max-width: 860px) {
   .grid2 { grid-template-columns: 1fr; }
   .detail .row2 { grid-template-columns: 1fr; }
